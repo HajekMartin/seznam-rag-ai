@@ -65,11 +65,13 @@ Test CLI se 100 000 argumenty běží jen na Linuxu. Testy nejsou součástí ar
 
 ## Archiv k odevzdání
 
-Archiv pro odevzdání vytvoříš z kořene repozitáře:
+Hotový archiv: [szn_ai_2027-hajek_martin.tar.xz](release/szn_ai_2027-hajek_martin.tar.xz).
+
+Po změně souborů k odevzdání spusť z kořene repozitáře:
 
 ```sh
-tar --exclude='__pycache__' -cJf szn_ai_2027-hajek_martin.tar.xz szn_ai_2027
-tar -tJf szn_ai_2027-hajek_martin.tar.xz
+python3 scripts/package_submission.py
+python3 scripts/package_submission.py --check
 ```
 
-Archiv má obsahovat pouze strom `szn_ai_2027/hajek_martin/` a výstupy obou úkolů. Kořenové README, `AGENTS.md` a PDF slouží jen pro práci v repozitáři.
+Na Windows použij `python`, pokud nemáš příkaz `python3`. Skript uloží tři soubory ze zadání do archivu v `release/`. GitHub Actions při změně odevzdávaných souborů ověří, že uložený archiv odpovídá jejich obsahu.

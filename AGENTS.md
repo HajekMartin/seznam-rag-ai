@@ -21,3 +21,4 @@ This repository holds a take-home assignment for the Python Programmer / Seznam 
 
 - Keep the root README accurate. Mark work as complete only after it exists and has been checked.
 - The archive must be named `szn_ai_2027-hajek_martin.tar.xz`. Keep repository notes, the assignment PDF, and generated files out of the archive.
+- When a deliverable changes, follow the [package-submission skill](.agents/skills/package-submission/SKILL.md) and include the refreshed archive from `release/` with the change.

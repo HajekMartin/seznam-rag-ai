@@ -1,0 +1,29 @@
+name: Submission archive
+
+"on":
+  pull_request:
+    branches: [main]
+    paths:
+      - "szn_ai_2027/**"
+      - "release/**"
+      - "scripts/package_submission.py"
+      - ".github/workflows/submission-archive.yml"
+  push:
+    branches: [main]
+    paths:
+      - "szn_ai_2027/**"
+      - "release/**"
+      - "scripts/package_submission.py"
+      - ".github/workflows/submission-archive.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: python3 scripts/package_submission.py --check
