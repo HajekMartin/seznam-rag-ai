@@ -8,7 +8,10 @@ MAX_NUMBERS = 100_000
 
 def solution(numbers: Iterable[int]) -> int:
     """Return the size of the largest group that shares a digit in every pair."""
+    # Index je číslice. Hodnota je počet vstupních čísel s touto číslicí.
     digit_counts = [0] * 10
+    # Slovník drží počty výskytů dvojic různých číslic.
+    # Na pořadí nezáleží: 12 i 21 mají klíč (1, 2).
     pair_counts: dict[tuple[int, int], int] = {}
     count = 0
 
@@ -28,16 +31,19 @@ def solution(numbers: Iterable[int]) -> int:
     if count == 0:
         raise ValueError("Expected at least one number.")
 
-    # First try all groups that share one digit.
+    # Do best uložíme nejvyšší počet výskytů jedné číslice, ne číslici samotnou.
     best = max(digit_counts)
 
-    # Without a shared digit, a group can only use the three pairs of a triangle.
+    # Vytváříme trojice číslic od 0 do 9 bez opakování. Každou zkusíme jen jednou.
     for a, b, c in combinations(range(10), 3):
+        # Sečteme počty výskytů tří dvojic, které lze z trojice vytvořit.
+        # Každé dvě z těchto dvojic mají společnou číslici.
         size = (
             pair_counts.get((a, b), 0)
             + pair_counts.get((a, c), 0)
             + pair_counts.get((b, c), 0)
         )
+        # Pokud trojice dá větší skupinu, uložíme její velikost do best.
         best = max(best, size)
 
     return best
