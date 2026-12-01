@@ -35,6 +35,8 @@ def solution(numbers: Iterable[int]) -> int:
     best = max(digit_counts)
 
     # Vytváříme trojice číslic od 0 do 9 bez opakování. Každou zkusíme jen jednou.
+    # Šlo by procházet jen trojice číslic, které se ve vstupu skutečně vyskytují.
+    # Kvůli jednoduchosti ponecháváme všech 120 trojic; jejich počet je konstantní.
     for a, b, c in combinations(range(10), 3):
         # Sečteme počty výskytů tří dvojic, které lze z trojice vytvořit.
         # Každé dvě z těchto dvojic mají společnou číslici.
