@@ -21,7 +21,43 @@ Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229
 | [task01](szn_ai_2027/hajek_martin/task01/README.md) | Najít největší skupinu dvouciferných čísel, ve které má každá dvojice společnou číslici. | `solution.py` a `README.md` |
 | [task02](szn_ai_2027/hajek_martin/task02/README.md) | Navrhnout, jak RAG určí záměr dotazu, vybere datové zdroje a předá výsledky chatbotu. | `README.md` s implementační analýzou |
 
-**[Klikací průchod druhou úlohou](docs/task02-rag-flow.html):** ukazuje, co si předají chat, backend, RAG a vyhledávací zdroj. Pro spuštění otevři soubor HTML přímo v prohlížeči z lokální kopie repozitáře. Ukázka nepoužívá živé služby a nepatří do archivu k odevzdání.
+### Task 02: Tok dotazu a dat
+
+Plné šipky ukazují, co si části aplikace předají při dotazu. Přerušované šipky ukazují, odkud berou už uložená data. Technologie a výsledky jsou příklady.
+
+```mermaid
+flowchart TD
+    accTitle: Od dotazu v chatu k odpovědi s citací
+    accDescr: Backend spojí nový dotaz s kontextem z historie. Router vybere zdroj. Databáze vrátí fakta, chatbot z nich sestaví odpověď. Pokud záměr není jasný, chatbot se doptá bez hledání.
+
+    Chat["Nová zpráva v chatu<br/>„Španělsko vs Francie“"]
+    History[("Historie chatu<br/>„Zajímají mě výsledky Eura 2024.“")]
+    Backend["Chatový backend · Python / FastAPI<br/>Model shrne historii: výsledky fotbalového Eura 2024"]
+    Router{"RAG router · jazykový model<br/>Rozpozná záměr a vybere povolený zdroj"}
+
+    Sport["Sportovní adaptér · SQL<br/>Najde ID týmů a vyhledá zápas"]
+    Matches[("PostgreSQL<br/>Týmy, zápasy, skóre a odkazy")]
+    News["Zpravodajský adaptér<br/>Převede dotaz na vektor"]
+    Index[("Elasticsearch<br/>Hledá podle slov i podobnosti vektorů")]
+    Ingest["Příprava zpráv předem<br/>Články → úryvky → vektory"]
+    Ask["Chatbot se doptá<br/>„Myslíš zápas, nebo srovnání zemí?“<br/>Databázi nevolá."]
+
+    Evidence["RAG sjednotí nalezená fakta<br/>Přidá citační ID a zachová odkaz"]
+    Reply["Chatbot · jazykový model<br/>Formuluje odpověď z podkladů<br/>„Španělsko vyhrálo 2:1. [S1]“"]
+
+    Chat -->|Původní dotaz| Backend
+    History -.->|Předchozí zpráva od uživatele| Backend
+    Backend -->|JSON: dotaz a kontext| Router
+    Router -->|Sport: týmy a turnaj| Sport
+    Sport -->|SQL dotaz na zápas| Matches
+    Router -->|Zprávy: neštěstí Španělsko| News
+    News -->|Text a vektor dotazu| Index
+    Ingest -.->|Uložené úryvky a vektory| Index
+    Router -->|Záměr nejasný| Ask
+    Matches -->|Skóre, datum a odkaz| Evidence
+    Index -->|Úryvek a odkaz| Evidence
+    Evidence -->|Podklady s citacemi| Reply
+```
 
 ## Struktura repozitáře
 
@@ -32,8 +68,7 @@ Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229
 ├── tests/
 │   └── test_task01.py
 ├── docs/
-│   ├── szn_rag_2027-zadani.pdf
-│   └── task02-rag-flow.html
+│   └── szn_rag_2027-zadani.pdf
 └── szn_ai_2027/
     └── hajek_martin/
         ├── task01/
