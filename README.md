@@ -2,6 +2,18 @@
 
 Tento repozitář obsahuje řešení domácího úkolu pro výběrové řízení na pozici **Python programátor / Seznam AI RAG** ve společnosti Seznam.cz. Zadání obsahuje programátorskou úlohu a krátkou analýzu systému pro vyhledávání.
 
+## Pracovní pozice
+
+**Python Developer pro RAG tým AI Asistenta** · Seznam.cz, a.s. · plný úvazek
+
+Shrnutí nabídky k 1. prosinci 2026: Tým vyvíjí v Pythonu backend Seznam Asistenta. Připravuje a indexuje data, ladí vyhledávání v Elasticsearch a vybírá, které podklady předat jazykovému modelu. Cílem je rychle dodat relevantní kontext bez plýtvání tokeny.
+
+Služby běží v Kubernetes ve více datových centrech. Tým používá Linux, GitLab a Argo CD. Pro sledování provozu využívá Prometheus, Grafanu, Kibanu a OpenTelemetry.
+
+Od kandidáta se čeká znalost Pythonu a základů RAG, například vektorového vyhledávání a dělení textu na úryvky. Důležité je umět vysvětlit vlastní návrh a posoudit jeho dopad na přesnost, dobu odezvy a spotřebu zdrojů.
+
+Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229258/2001528430/) · [Kariéra v Seznamu](https://o-seznam.cz/kariera/500723-python-developer-pro-rag-tym-ai-asistenta-junior-medior/)
+
 ## Úkoly
 
 | Úkol | Obsah | Výstup |
