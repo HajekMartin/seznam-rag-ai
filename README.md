@@ -21,6 +21,8 @@ Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229
 | [task01](szn_ai_2027/hajek_martin/task01/README.md) | Najít největší skupinu dvouciferných čísel, ve které má každá dvojice společnou číslici. | `solution.py` a `README.md` |
 | [task02](szn_ai_2027/hajek_martin/task02/README.md) | Navrhnout, jak RAG určí záměr dotazu, vybere datové zdroje a předá výsledky chatbotu. | `README.md` s implementační analýzou |
 
+**[Klikací průchod druhou úlohou](docs/task02-rag-flow.html):** ukazuje, co si předají chat, backend, RAG a vyhledávací zdroj. Pro spuštění otevři soubor HTML přímo v prohlížeči z lokální kopie repozitáře. Ukázka nepoužívá živé služby a nepatří do archivu k odevzdání.
+
 ## Struktura repozitáře
 
 ```text
@@ -30,7 +32,8 @@ Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229
 ├── tests/
 │   └── test_task01.py
 ├── docs/
-│   └── szn_rag_2027-zadani.pdf
+│   ├── szn_rag_2027-zadani.pdf
+│   └── task02-rag-flow.html
 └── szn_ai_2027/
     └── hajek_martin/
         ├── task01/
