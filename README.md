@@ -27,6 +27,8 @@ Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229
 .
 ├── README.md
 ├── AGENTS.md
+├── tests/
+│   └── test_task01.py
 ├── docs/
 │   └── szn_rag_2027-zadani.pdf
 └── szn_ai_2027/
@@ -50,6 +52,18 @@ python3.15 szn_ai_2027/hajek_martin/task01/solution.py 10 11 12
 ```
 
 `task02` je textová analýza a nic se u něj nespouští.
+
+## Testy
+
+Z kořene repozitáře spusť testy úlohy `task01` bez instalace dalších knihoven:
+
+```sh
+python3.15 -B -m unittest discover -s tests -v
+```
+
+Test CLI se 100 000 argumenty běží jen na Linuxu. Testy nejsou součástí archivu k odevzdání.
+
+## Archiv k odevzdání
 
 Archiv pro odevzdání vytvoříš z kořene repozitáře:
 
