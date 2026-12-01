@@ -1,8 +1,6 @@
 # Seznam AI RAG 2027
 
-Tento repozitář připravuji jako řešení domácího úkolu pro výběrové řízení na pozici **Python programátor / Seznam AI RAG** ve společnosti Seznam.cz. Zadání obsahuje programátorskou úlohu a krátkou analýzu systému pro vyhledávání.
-
-**Stav:** Struktura pro odevzdání je připravená. Implementace `task01` a analýza `task02` zatím nejsou hotové.
+Tento repozitář obsahuje řešení domácího úkolu pro výběrové řízení na pozici **Python programátor / Seznam AI RAG** ve společnosti Seznam.cz. Zadání obsahuje programátorskou úlohu a krátkou analýzu systému pro vyhledávání.
 
 ## Úkoly
 
@@ -23,7 +21,7 @@ Tento repozitář připravuji jako řešení domácího úkolu pro výběrové �
     └── hajek_martin/
         ├── task01/
         │   ├── README.md
-        │   └── solution.py  (vznikne při implementaci)
+        │   └── solution.py
         └── task02/
             └── README.md
 ```
@@ -32,19 +30,20 @@ Tento repozitář připravuji jako řešení domácího úkolu pro výběrové �
 
 ## Spuštění a odevzdání
 
-Po doplnění implementace bude možné z kořene repozitáře spustit `task01` na Linuxu s Pythonem 3.15 a bez externích závislostí:
+Úlohu `task01` lze z kořene repozitáře spustit na Linuxu s Pythonem 3.15 a bez externích závislostí:
 
 ```sh
 python3.15 szn_ai_2027/hajek_martin/task01/solution.py 10 11 12
+# 3
 ```
 
 `task02` je textová analýza a nic se u něj nespouští.
 
-Po dokončení obou úkolů spusť z kořene repozitáře:
+Archiv pro odevzdání vytvoříš z kořene repozitáře:
 
 ```sh
-tar -cJf szn_ai_2027-hajek_martin.tar.xz szn_ai_2027
+tar --exclude='__pycache__' -cJf szn_ai_2027-hajek_martin.tar.xz szn_ai_2027
 tar -tJf szn_ai_2027-hajek_martin.tar.xz
 ```
 
-Archiv má obsahovat pouze strom `szn_ai_2027/hajek_martin/` a výstupy obou úkolů. Před balením zkontroluj, že v tomto stromu nejsou pracovní soubory ani `__pycache__/`. Kořenové README, `AGENTS.md` a PDF slouží jen pro práci v repozitáři.
+Archiv má obsahovat pouze strom `szn_ai_2027/hajek_martin/` a výstupy obou úkolů. Kořenové README, `AGENTS.md` a PDF slouží jen pro práci v repozitáři.
