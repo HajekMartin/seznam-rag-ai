@@ -1,8 +1,18 @@
 # Seznam AI RAG 2027
 
-Tento repozitář připravuji jako řešení domácího úkolu pro výběrové řízení na pozici **Python programátor / Seznam AI RAG** ve společnosti Seznam.cz. Zadání obsahuje programátorskou úlohu a krátkou analýzu systému pro vyhledávání.
+Tento repozitář obsahuje řešení domácího úkolu pro výběrové řízení na pozici **Python programátor / Seznam AI RAG** ve společnosti Seznam.cz. Zadání obsahuje programátorskou úlohu a krátkou analýzu systému pro vyhledávání.
 
-**Stav:** Struktura pro odevzdání je připravená. Implementace `task01` a analýza `task02` zatím nejsou hotové.
+## Pracovní pozice
+
+**Python Developer pro RAG tým AI Asistenta** · Seznam.cz, a.s. · plný úvazek
+
+Shrnutí nabídky k 1. prosinci 2026: Tým vyvíjí v Pythonu backend Seznam Asistenta. Připravuje a indexuje data, ladí vyhledávání v Elasticsearch a vybírá, které podklady předat jazykovému modelu. Cílem je rychle dodat relevantní kontext bez plýtvání tokeny.
+
+Služby běží v Kubernetes ve více datových centrech. Tým používá Linux, GitLab a Argo CD. Pro sledování provozu využívá Prometheus, Grafanu, Kibanu a OpenTelemetry.
+
+Od kandidáta se čeká znalost Pythonu a základů RAG, například vektorového vyhledávání a dělení textu na úryvky. Důležité je umět vysvětlit vlastní návrh a posoudit jeho dopad na přesnost, dobu odezvy a spotřebu zdrojů.
+
+Zdroje: [Původní inzerát na Jobs.cz](https://www.jobs.cz/fp/seznam-cz-a-s-229258/2001528430/) · [Kariéra v Seznamu](https://o-seznam.cz/kariera/500723-python-developer-pro-rag-tym-ai-asistenta-junior-medior/)
 
 ## Úkoly
 
@@ -23,7 +33,7 @@ Tento repozitář připravuji jako řešení domácího úkolu pro výběrové �
     └── hajek_martin/
         ├── task01/
         │   ├── README.md
-        │   └── solution.py  (vznikne při implementaci)
+        │   └── solution.py
         └── task02/
             └── README.md
 ```
@@ -32,19 +42,20 @@ Tento repozitář připravuji jako řešení domácího úkolu pro výběrové �
 
 ## Spuštění a odevzdání
 
-Po doplnění implementace bude možné z kořene repozitáře spustit `task01` na Linuxu s Pythonem 3.15 a bez externích závislostí:
+Úlohu `task01` lze z kořene repozitáře spustit na Linuxu s Pythonem 3.15 a bez externích závislostí:
 
 ```sh
 python3.15 szn_ai_2027/hajek_martin/task01/solution.py 10 11 12
+# 3
 ```
 
 `task02` je textová analýza a nic se u něj nespouští.
 
-Po dokončení obou úkolů spusť z kořene repozitáře:
+Archiv pro odevzdání vytvoříš z kořene repozitáře:
 
 ```sh
-tar -cJf szn_ai_2027-hajek_martin.tar.xz szn_ai_2027
+tar --exclude='__pycache__' -cJf szn_ai_2027-hajek_martin.tar.xz szn_ai_2027
 tar -tJf szn_ai_2027-hajek_martin.tar.xz
 ```
 
-Archiv má obsahovat pouze strom `szn_ai_2027/hajek_martin/` a výstupy obou úkolů. Před balením zkontroluj, že v tomto stromu nejsou pracovní soubory ani `__pycache__/`. Kořenové README, `AGENTS.md` a PDF slouží jen pro práci v repozitáři.
+Archiv má obsahovat pouze strom `szn_ai_2027/hajek_martin/` a výstupy obou úkolů. Kořenové README, `AGENTS.md` a PDF slouží jen pro práci v repozitáři.

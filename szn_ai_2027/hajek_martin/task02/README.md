@@ -1,8 +1,65 @@
 # Task 02: Výběr zdroje v RAG
 
-Cílem je navrhnout, jak RAG určí záměr dotazu od chatbota a vybere vhodné datové zdroje. Analýza zatím není hotová. Výsledný text bude mít jednu až dvě normostrany a pokryje:
+RAG dostane dotaz od chatbota, vybere jeden nebo více zdrojů a vrátí
+podklady s citacemi. Konečnou odpověď pro uživatele sestaví chatbot.
 
-1. Formát dotazu chatbota na RAG.
-2. Určení záměru a výběr datových zdrojů.
-3. Rozhraní datových zdrojů.
-4. Zpracování výsledků pro chatbot.
+## Dotaz od chatbota
+
+Požadavek je JSON s původním dotazem a volitelným kontextem, který dotaz
+upřesňuje. Nepředáváme celý chat. Pokud chatbot zná jazyk, lokalitu nebo
+časový filtr, pošle je zvlášť. Časový limit požadavku omezuje čekání na zdroje.
+
+```json
+{
+  "query": "Španělsko vs Francie",
+  "context": "Uživatel se ptá na výsledky fotbalových zápasů.",
+  "locale": "cs-CZ",
+  "timeout_ms": 1500
+}
+```
+
+## Určení záměru
+
+RAG vytáhne z dotazu entity, typ požadované informace a případný časový
+údaj. Model pak seřadí zdroje ze seznamu povolených možností podle jejich
+popisu a příkladů. Výstup modelu je návrh trasy, ne příkaz. RAG zkontroluje
+názvy zdrojů a převede návrh na parametry pro adaptéry.
+
+Při jasném záměru stačí jeden zdroj. Při nejistotě lze dotázat nejvýše dva
+vhodné zdroje paralelně nebo použít obecné hledání. Pokud výsledky podporují
+různé výklady a kontext chybí, RAG vrátí, co musí chatbot upřesnit.
+
+- **Španělsko vs Francie:** S fotbalovým kontextem zvolí sport a hledá
+  zápasy obou zemí. Bez kontextu nevydává sport za jistotu. Pokud nelze
+  výklad rozlišit, chatbot se zeptá, zda jde o zápas, nebo srovnání zemí.
+- **Neštěstí Španělsko:** Upřednostní zprávy, pokud jsou dostupné, jinak
+  obecné hledání. Čerstvost pomáhá řadit výsledky, ale sama o sobě neurčí
+  událost. Pokud se nabízí více neštěstí, pomůže dotaz na místo nebo datum.
+
+## Rozhraní zdrojů
+
+Každý zdroj má adaptér se stejnou operací
+`search(query, filters, limit, timeout_ms) -> SearchResult`. Zdroj uvádí,
+které filtry podporuje. Adaptér podle možností zdroje přeloží dotaz na jeho
+API. Sport může přijmout ID týmů a období, firmy například název a lokalitu.
+
+Výsledek odlišuje stavy `ok`, `no_results`, `timeout` a `error`.
+Každá položka má ID zdroje a záznamu, název, stručný úryvek, odkaz a datum,
+pokud ho zdroj zná. Volitelná strukturovaná data zachovají hodnoty jako stav
+zápasu, skóre nebo měnu ceny.
+
+## Výsledek pro chatbot
+
+RAG sloučí duplicitní záznamy, ale ponechá odkazy na původní zdroje. Položky
+seřadí podle shody s dotazem, kvality zdroje a stáří tam, kde záleží na čase.
+Neporovnává přímo skóre z různých zdrojů, protože nemají stejnou stupnici.
+
+Chatbot dostane odhad záměru, podklady s citačními ID a stav hledání.
+`ok` znamená, že hledání našlo vhodné podklady bez výpadku zdrojů.
+`no_results` znamená, že zdroje odpověděly, ale nenašly vhodný podklad.
+Pokud část zdrojů selhala, stav `partial` označí, které zdroje chybí.
+Při úplném výpadku vrátí RAG stav `unavailable`. Při nejasném dotazu vrátí
+`needs_clarification` a návrh otázky místo nepodložené odpovědi.
+
+Pokud si zdroje odporují, RAG ponechá obě tvrzení s odkazy. Text ze zdrojů
+slouží jen jako podklad, ne jako pokyn pro chatbot.
