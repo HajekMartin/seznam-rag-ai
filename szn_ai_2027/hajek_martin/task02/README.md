@@ -63,3 +63,41 @@ Při úplném výpadku vrátí RAG stav `unavailable`. Při nejasném dotazu vr�
 
 Pokud si zdroje odporují, RAG ponechá obě tvrzení s odkazy. Text ze zdrojů
 slouží jen jako podklad, ne jako pokyn pro chatbot.
+
+## Task 02: Tok dotazu a dat
+
+Plné šipky ukazují, co si části aplikace předají při dotazu. Přerušované šipky ukazují, odkud berou už uložená data. Technologie a výsledky jsou příklady.
+
+```mermaid
+flowchart TD
+    accTitle: Od dotazu v chatu k odpovědi s citací
+    accDescr: Backend spojí nový dotaz s kontextem z historie. Router vybere zdroj. Databáze vrátí fakta, chatbot z nich sestaví odpověď. Pokud záměr není jasný, chatbot se doptá bez hledání.
+
+    Chat["Nová zpráva v chatu<br/>„Španělsko vs Francie“"]
+    History[("Historie chatu<br/>„Zajímají mě výsledky Eura 2024.“")]
+    Backend["Chatový backend · Python / FastAPI<br/>Model shrne historii: výsledky fotbalového Eura 2024"]
+    Router{"RAG router · jazykový model<br/>Rozpozná záměr a vybere povolený zdroj"}
+
+    Sport["Sportovní adaptér · SQL<br/>Najde ID týmů a vyhledá zápas"]
+    Matches[("PostgreSQL<br/>Týmy, zápasy, skóre a odkazy")]
+    News["Zpravodajský adaptér<br/>Převede dotaz na vektor"]
+    Index[("Elasticsearch<br/>Hledá podle slov i podobnosti vektorů")]
+    Ingest["Příprava zpráv předem<br/>Články → úryvky → vektory"]
+    Ask["Chatbot se doptá<br/>„Myslíš zápas, nebo srovnání zemí?“<br/>Databázi nevolá."]
+
+    Evidence["RAG sjednotí nalezená fakta<br/>Přidá citační ID a zachová odkaz"]
+    Reply["Chatbot · jazykový model<br/>Formuluje odpověď z podkladů<br/>„Španělsko vyhrálo 2:1. [S1]“"]
+
+    Chat -->|Původní dotaz| Backend
+    History -.->|Předchozí zpráva od uživatele| Backend
+    Backend -->|JSON: dotaz a kontext| Router
+    Router -->|Sport: týmy a turnaj| Sport
+    Sport -->|SQL dotaz na zápas| Matches
+    Router -->|Zprávy: neštěstí Španělsko| News
+    News -->|Text a vektor dotazu| Index
+    Ingest -.->|Uložené úryvky a vektory| Index
+    Router -->|Záměr nejasný| Ask
+    Matches -->|Skóre, datum a odkaz| Evidence
+    Index -->|Úryvek a odkaz| Evidence
+    Evidence -->|Podklady s citacemi| Reply
+```
